@@ -1,0 +1,11 @@
+# LF en todo el repo: la regla 4 del CLAUDE.md exige LF en src/ y tools/.
+# En Windows esto evita que un checkout convierta los archivos a CRLF.
+* text=auto eol=lf
+
+# Binarios: nunca se tocan de fin de linea.
+*.opus binary
+*.wav binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.exe binary

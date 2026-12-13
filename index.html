@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <meta
+      name="description"
+      content="VOID HUNTER 3D — roguelike vertical shmup, cel-shaded Three.js edition."
+    />
+    <title>VOID HUNTER 3D</title>
+    <!--
+      Inline SVG favicon. Two reasons: the tab gets the ship's arrowhead instead
+      of a blank, and the browser stops requesting /favicon.ico on its own —
+      which 404s and lands in the console as an error the capture harnesses
+      rightly flag.
+    -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 L29 29 L16 21.5 L3 29 Z' fill='%233C8CFF'/%3E%3C/svg%3E"
+    />
+    <style>
+      /* Painted before any module runs so there is never a white flash. */
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #000;
+        color: #e6e6f0;
+        overscroll-behavior: none;
+      }
+      /*
+        The playfield is a portrait box; center it in whatever viewport we
+        get and let the surrounding space fall to black. The HUD measures the
+        canvas rect, so centering here is all the layout it needs.
+      */
+      #app {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .vh-canvas {
+        display: block;
+        touch-action: none;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Renderer canvas is mounted here at runtime. -->
+    <div id="app"></div>
+    <!-- DOM/CSS HUD overlay; Hud.ts builds its own chrome inside it. -->
+    <div id="hud-root"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
