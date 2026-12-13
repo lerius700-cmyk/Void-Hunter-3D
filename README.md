@@ -7,9 +7,9 @@ encima del original en pygame.
 ## Proyecto standalone
 
 Esta carpeta es un **proyecto independiente y autónomo**, hermano del juego en
-pygame — no un módulo suyo. No comparte código, ni dependencias, ni git con el
+pygame — no un módulo suyo. No comparte código ni dependencias con el
 original: no toca `src/`, `tests/` ni `Assets/` de Void Hunter en pygame, que
-sigue intacto. Nada de este directorio entra en el `git status` de pygame.
+sigue intacto.
 
 Es totalmente **portable**: no hay ni una ruta absoluta en el código, la
 configuración ni los scripts. Copiá la carpeta a donde quieras y funciona.
@@ -23,8 +23,22 @@ configuración ni los scripts. Copiá la carpeta a donde quieras y funciona.
 | [`docs/superpowers/`](docs/superpowers/) | el historial: los specs, los planes y los ledgers de cada sesión (qué se decidió y por qué) |
 | [`docs/audit/`](docs/audit/) | las auditorías de estructura |
 
-Este proyecto no tiene repo git: `docs/superpowers/progress.log` (append-only) y los
-ledgers por plan son **el registro** de cada decisión.
+Este proyecto **es un repo git** desde el 2026-12-13, publicado en GitHub:
+
+```bash
+git clone https://github.com/lerius700-cmyk/Void-Hunter-3D.git
+cd Void-Hunter-3D
+npm install
+```
+
+Rama `main`, remoto `origin`. El repo trae el código, los harnesses, la
+documentación y **el juego listo para jugar** (`void-hunter-3d.html`, 9,5 MB
+autocontenido) más el OPUS de la OST. El WAV master (99,4 MB) queda fuera por
+`.gitignore`: se regenera con `node tools/encode-ost.mjs`.
+
+El registro de cada decisión sigue siendo doble: el **diff** lo guarda el
+commit de git, y la **historia** la cuentan `docs/superpowers/progress.log`
+(append-only) y los ledgers por plan (`docs/superpowers/sessions/<plan>/progress.md`).
 
 ## Tamaño
 
