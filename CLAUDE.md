@@ -53,6 +53,16 @@ npm run single              # regenera void-hunter-3d.html (single-file)
 npm run verify              # confirma que el HTML quedó autocontenido
 ```
 
+### Git
+
+```powershell
+git add -A; git commit -m "task N <desc>"   # commit local (nunca push sin pedido)
+git push origin main                        # sólo con pedido explícito del usuario
+```
+
+Rama `main`, remoto `origin` = GitHub. `core.autocrlf=input` + `.gitattributes`
+mantienen **LF** en `src/` y `tools/` también en Windows (regla 4).
+
 ### La gate
 
 **El proyecto no tiene tests unitarios: la gate es el harness de Playwright.**
@@ -94,11 +104,15 @@ resulta flaky, el arreglo es el **settle**, no la tolerancia.
 1. **Windows + PowerShell only.** Nada de `&&`, `ls -la`, `head`, `tail`, `grep`, `wc`.
    Se usa `;`, `Get-ChildItem`, `Select-Object`, `Select-String`. Los patrones de regex
    van en comillas simples.
-2. **No hay repo git.** El "commit" es una línea en `docs/superpowers/progress.log`:
+2. **Repo git en GitHub.** `origin` = `https://github.com/lerius700-cmyk/Void-Hunter-3D`
+   (público, rama `main`). El "commit" ahora es un commit de verdad:
    ```powershell
-   Add-Content -Encoding UTF8 -Path 'docs/superpowers/progress.log' -Value "task N <desc> complete, $(Get-Date -Format s)"
+   git add -A; git commit -m "task N <desc>"
    ```
-   Los cambios de código no tienen diff: el ledger del plan es el registro.
+   El ledger por sesión **sigue existiendo** (`docs/superpowers/progress.log`,
+   append-only, y `docs/superpowers/sessions/<plan>/progress.md`): el ledger cuenta
+   la historia, el commit guarda el diff. El `push` es una acción visible: sólo
+   cuando el usuario lo pida.
 3. **Borrar archivos está bloqueado** por la política local. Para eliminar algo:
    `Move-Item` a `artifacts/` o usar `mavis-trash <ruta>` (movido a la papelera del
    sistema).

@@ -23,6 +23,7 @@ del proyecto (pila, comandos, reglas) está en `CLAUDE.md` — leé ése primero
 | **los checks del harness** | `tools/aim-check.mjs` | la gate del proyecto: 20 checks |
 | las capturas y la evidencia | `tools/playtest.mjs` → `artifacts/` | 0 errores, 0 warnings |
 | el HTML que abre el jugador | `tools/single-file.mjs` + `npm run single` | 9,5 MB autocontenido |
+| **el repo, el remoto y el push** | `CLAUDE.md` (regla 2) + `git remote -v` | GitHub: `lerius700-cmyk/Void-Hunter-3D`, público, rama `main` |
 
 ### Las tres reglas que más se rompen
 
@@ -52,7 +53,28 @@ Un silo = una carpeta que puede crecer sin tocar a las demás. Hoy hay siete:
 
 ---
 
-## Última sesión (2026-10-26/27, gstack-review + sf-sm-audit + wave de optimización)
+## Última sesión (2026-12-13, repo en GitHub)
+
+- **Hizo:** el proyecto **pasó a ser un repo git de verdad**. `git init -b main` +
+  identidad local (`Lerius Dev <231614318+lerius700-cmyk@users.noreply.github.com>`,
+  la noreply porque la cuenta tiene el email privado), `.gitattributes` + 
+  `core.autocrlf=input` para que la regla de **LF en `src/` y `tools/`** sobreviva
+  al checkout en Windows, primer commit `b82c394` (143 archivos, pack de 13,39 MiB) y
+  push a `https://github.com/lerius700-cmyk/Void-Hunter-3D` (público, rama `main`),
+  creado con el CLI `gh` ya autenticado como `lerius700-cmyk`.
+- **Decisiones del usuario:** repo **público** (como `Void-Hunter` y
+  `Stellar-Horizon`) y **HTML + OPUS versionados** (repo ~16 MB: se abre el juego sin
+  build y la OST se puede re-encodear). El WAV master de 104 MB sigue fuera por la
+  regla `OST/*.wav`.
+- **Verificado:** `git ls-remote` y la API de GitHub confirman `refs/heads/main =
+  b82c394` y los dos binarios en el remoto (`void-hunter-3d.html` 9 516 698 B,
+  `breathe-rave.opus` 6 572 154 B). La **regla 2 del `CLAUDE.md` se reescribió**:
+  el commit ahora es de git; el ledger (`progress.log` + `sessions/<plan>/progress.md`)
+  sigue siendo el registro de sesión.
+- **Quedó:** el `push` sigue siendo una acción visible — sólo cuando el usuario lo
+  pida. No hay `LICENSE` ni CI en el repo todavía.
+
+## Sesión anterior (2026-10-26/27, gstack-review + sf-sm-audit + wave de optimización)
 
 - **core + sim + audio + ui + render:** objetivo: cerrar la revisión pre-landing
   (gstack) y las dos features del plan —loop de 24 s en los menús, control de volumen

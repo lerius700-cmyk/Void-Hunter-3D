@@ -1,11 +1,11 @@
 {
   "synapse_version": "2.2.0",
-  "last_verification_utc": "2026-10-27T17:45:00Z",
+  "last_verification_utc": "2026-12-13T21:05:00Z",
   "system_status": "healthy",
   "active_bridges": {},
   "short_term_memory": {
-    "current_objective": "void-hunter-3d: cerrado — gstack-review (12 autofix + 4 decisiones), estructura SF+SM armada (CLAUDE.md, CONTEXT.md, .synapse) y wave de optimización e higiene aplicada (artifacts/ 737 MB → 25 MiB)",
-    "last_successful_action": "aim-check 20/20 en tres corridas seguidas y npm run aimcheck 20/20 con la raíz limpia, npm run playtest 0 errores / 0 warnings, tsc y vite build limpios, void-hunter-3d.html de 9.516.698 bytes autocontenido",
+    "current_objective": "void-hunter-3d: repo git inicializado y publicado en GitHub (lerius700-cmyk/Void-Hunter-3D, público, rama main) — commit b82c394 con el estado completo del proyecto (src/, tools/, docs/, HTML autocontenido de 9,5 MB y OPUS de 6,27 MB)",
+    "last_successful_action": "push verificado contra el remoto: refs/heads/main = b82c394, void-hunter-3d.html (9.516.698 B) y OST/breathe-rave.opus (6.572.154 B) presentes en GitHub; el WAV master de 104 MB quedó fuera por .gitignore",
     "critical_blockers": "ninguno"
   }
 }
