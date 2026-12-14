@@ -1,8 +1,10 @@
 # docs/superpowers — el historial del proyecto
 
-Este proyecto no tiene repo git, así que **esta carpeta es el registro**: qué se decidió,
+Este proyecto **es un repo git** (GitHub: `lerius700-cmyk/Void-Hunter-3D`, rama
+`main`), así que **esta carpeta sigue siendo el registro**: qué se decidió,
 por qué, y con qué evidencia. Cada plan deja un *ledger* con sus decisiones, sus
-desvíos aceptados y su deuda declarada.
+desvíos aceptados y su deuda declarada. El commit de git guarda el diff; esto
+cuenta la historia.
 
 ## Índice
 
